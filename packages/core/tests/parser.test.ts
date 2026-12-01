@@ -7,9 +7,9 @@ describe('Parser', () => {
     const document = compileVlmToAst(`
       Panel(anchor: TopLeft, padding: 8) {
         Row(gap: 4, align: Center, justify: End) {
-          Text("Skor", fontSize: 18)
+          Text("Score", fontSize: 18)
           Image("icon.png", size: [64, 32], alt: "icon")
-          Button("Beli", onClick: buyItem)
+          Button("Buy", onClick: buyItem)
         }
       }
     `);
@@ -28,7 +28,7 @@ describe('Parser', () => {
     expect(row.children.map((child) => child.kind)).toEqual(['Text', 'Image', 'Button']);
 
     const text = row.children[0] as TextNode;
-    expect(text.content).toEqual([{ kind: 'Literal', value: 'Skor' }]);
+    expect(text.content).toEqual([{ kind: 'Literal', value: 'Score' }]);
     expect(text.fontSize).toBe(18);
 
     const image = row.children[1] as ImageNode;
@@ -92,11 +92,11 @@ describe('Parser', () => {
   it('parses conditional rendering with else and else-if chains', () => {
     const document = compileVlmToAst(`
       if (player.hp > 0) {
-        Text("Hidup")
+        Text("Alive")
       } else if (player.gold >= 10) {
-        Button("Beli", onClick: buyItem)
+        Button("Buy", onClick: buyItem)
       } else {
-        Text("Habis")
+        Text("Empty")
       }
     `);
 

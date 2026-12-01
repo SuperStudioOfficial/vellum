@@ -50,9 +50,9 @@ All components accept the base properties listed below. Unknown properties are r
 ```xml
 Panel(anchor: TopLeft, margin: [2, 4], padding: 8, visible: true, gap: 4) {
   Row(gap: 2, align: Center, justify: End) {
-    Text("Skor", fontSize: 18, color: "#00F0FF", fontWeight: 700)
+    Text("Score", fontSize: 18, color: "#00F0FF", fontWeight: 700)
     Image("textures/icon.png", size: [64, 32], alt: "icon")
-    Button("Beli", onClick: buyItem, textColor: "#FFFFFF")
+    Button("Buy", onClick: buyItem, textColor: "#FFFFFF")
   }
   Column(gap: 1) {
     Text("Status", maxLines: 2)
@@ -174,11 +174,11 @@ On Java, `VellumRenderer` calls `VellumContext.emit("buyItem")`, which runs the 
 
 ```xml
 if (player.hp > 0) {
-  Text("Hidup", color: "#55FF55")
+  Text("Alive", color: "#55FF55")
 } else if (player.hp == 0) {
   Text("Down", color: "#FFAA00")
 } else {
-  Text("Kalah", color: "#FF5555")
+  Text("Defeat", color: "#FF5555")
 }
 ```
 

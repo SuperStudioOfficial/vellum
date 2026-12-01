@@ -6,8 +6,8 @@ const source = `
   document "Game HUD" version "1.0.0"
   Panel {
     Text("HP: \${player.hp}")
-    Button("Beli \${item.name}", onClick: buyItem)
-    Button("Jual", onClick: sellItem)
+    Button("Buy \${item.name}", onClick: buyItem)
+    Button("Sell", onClick: sellItem)
   }
 `;
 

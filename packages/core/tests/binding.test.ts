@@ -16,10 +16,10 @@ describe('Binding extraction', () => {
   });
 
   it('keeps escaped interpolation literal', () => {
-    const extracted = extractStringValue('Biaya \\${gold}');
+    const extracted = extractStringValue('Cost \\${gold}');
 
     expect(extracted.bindings).toEqual([]);
-    expect(extracted.segments).toEqual([{ kind: 'Literal', value: 'Biaya ${gold}' }]);
+    expect(extracted.segments).toEqual([{ kind: 'Literal', value: 'Cost ${gold}' }]);
   });
 
   it('maps interpolated text into AST segments', () => {
@@ -37,7 +37,7 @@ describe('Binding extraction', () => {
       Panel {
         Text("HP: \${player.hp}", color: "#FF5555")
         Image("icon-\${item.id}")
-        Button("Beli \${item.name}", onClick: buyItem)
+        Button("Buy \${item.name}", onClick: buyItem)
         if (player.hp > 0) {
           Text("Ok")
         }

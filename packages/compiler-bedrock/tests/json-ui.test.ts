@@ -96,22 +96,22 @@ describe('JsonUiGenerator', () => {
   });
 
   it('maps Button to an interactive control with default, hover and pressed states', () => {
-    const output = compile('Button("Beli", onClick: buyItem)');
+    const output = compile('Button("Buy", onClick: buyItem)');
     const button = findControl(output.ui.controls, 'button');
 
     expect(button.default).toEqual({ state: 'default' });
     expect(button.hover).toEqual({ state: 'hover' });
     expect(button.pressed).toEqual({ state: 'pressed' });
     expect(button.controls?.[0]?.control.type).toBe('label');
-    expect(button.controls?.[0]?.control.text).toBe('Beli');
+    expect(button.controls?.[0]?.control.text).toBe('Buy');
   });
 
   it('emits visible bindings for conditional branches', () => {
     const output = compile(`
       if (player.hp > 0) {
-        Text("Hidup")
+        Text("Alive")
       } else {
-        Text("Mati")
+        Text("Dead")
       }
     `);
 

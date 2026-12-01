@@ -31,9 +31,9 @@ describe('Layout normalization', () => {
   it('flattens conditional hierarchies with inherited and negated conditions', () => {
     const document = compileVlmToAst(`
       if (player.hp > 0) {
-        Text("Hidup")
+        Text("Alive")
       } else {
-        Text("Mati")
+        Text("Dead")
       }
     `);
     const variants = resolveConditionalHierarchy(document.root);
