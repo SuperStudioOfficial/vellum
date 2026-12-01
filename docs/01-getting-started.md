@@ -16,15 +16,25 @@ Only Node.js is required for `.vlm` compilation. JDK 21 and Gradle are needed wh
 
 ## Install the CLI
 
-The CLI is a workspace package. Its `vellum` bin points to `packages/cli/dist/index.js`, so compile the workspace before first use.
+Install the CLI from JSR:
+
+```bash
+npx jsr add @superstudio/vellum-cli
+```
+
+Then run:
+
+```bash
+npx vellum help
+```
+
+If you are working directly from a repository checkout, build the workspace first:
 
 ```bash
 npm install
 npm run build
 npx vellum help
 ```
-
-`npx` resolves the local workspace bin. You can also call the built entry directly with `node packages/cli/dist/index.js help`.
 
 ## Initialize a Project
 

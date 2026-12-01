@@ -21,7 +21,7 @@ The author defines structure, styles, bindings, and events once. Each platform k
 - Bedrock transpiler producing JSON UI controls, a screen registry, and a script bridge.
 - Java 21 Fabric runtime with a resource-loader-backed IR loader and immediate-mode renderer.
 - Shared state expressions and click events mapped to `VellumContext` on Java and generated handlers on Bedrock.
-- Modular workspaces: `@vellum-ui/core`, `@vellum-ui/compiler-bedrock`, `@vellum-ui/cli`, and `packages/runtime-java`.
+- Modular packages: `@superstudio/vellum-core`, `@superstudio/vellum-compiler-bedrock`, `@superstudio/vellum-cli`, and `packages/runtime-java`.
 
 ## Before and After
 
@@ -90,11 +90,15 @@ flowchart LR
 
 Prerequisites: Node.js 20 LTS or newer. Add JDK 21 and Gradle 9.x when building or using the Java runtime.
 
-From a checkout of this repository:
+Install the CLI from JSR:
 
 ```bash
-npm install
-npm run build
+npx jsr add @superstudio/vellum-cli
+```
+
+Then initialize and build a project:
+
+```bash
 npx vellum help
 npx vellum init --dir my-ui
 npx vellum build --dir my-ui
