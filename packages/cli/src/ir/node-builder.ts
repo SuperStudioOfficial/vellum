@@ -1,4 +1,4 @@
-import type { ResolvedLayoutNode, ResolvedNode } from '@vellum/core';
+import type { ResolvedLayoutNode, ResolvedNode } from '@vellum-ui/core';
 import type {
   UniversalIrAlignment,
   UniversalIrAnchor,

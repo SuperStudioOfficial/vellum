@@ -1,6 +1,7 @@
 {
-  "name": "@vellum/core",
-  "version": "0.1.0",
+  "name": "@vellum-ui/core",
+  "version": "0.1.1",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

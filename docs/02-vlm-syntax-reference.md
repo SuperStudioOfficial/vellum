@@ -1,6 +1,6 @@
 # 02 — VLM Syntax Reference
 
-This reference describes the language accepted by the current lexer, parser, and AST builder in `@vellum/core`. Examples use the `xml` fence because `.vlm` is a tagged declarative language, not a general-purpose programming language.
+This reference describes the language accepted by the current lexer, parser, and AST builder in `@vellum-ui/core`. Examples use the `xml` fence because `.vlm` is a tagged declarative language, not a general-purpose programming language.
 
 ## Program Structure
 

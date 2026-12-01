@@ -1,4 +1,4 @@
-import type { LiteralTextSegment, TextSegment, VellumDocument, VellumNode } from '@vellum/core';
+import type { LiteralTextSegment, TextSegment, VellumDocument, VellumNode } from '@vellum-ui/core';
 
 export interface BridgeBinding {
   readonly name: string;

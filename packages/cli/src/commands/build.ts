@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { compileVlmToAst, type VellumDocument } from '@vellum/core';
-import { compileToBedrock } from '@vellum/compiler-bedrock';
+import { compileVlmToAst, type VellumDocument } from '@vellum-ui/core';
+import { compileToBedrock } from '@vellum-ui/compiler-bedrock';
 import type { VellumConfig } from '../config/index.js';
 import { buildUniversalIr, serializeUniversalIr } from '../ir/index.js';
 import type { BuildResult } from './build-result.js';

@@ -1,6 +1,7 @@
 {
-  "name": "@vellum/cli",
-  "version": "0.1.0",
+  "name": "@vellum-ui/cli",
+  "version": "0.1.1",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -20,7 +21,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@vellum/core": "0.1.0",
-    "@vellum/compiler-bedrock": "0.1.0"
+    "@vellum-ui/core": "0.1.1",
+    "@vellum-ui/compiler-bedrock": "0.1.1"
   }
 }

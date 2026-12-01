@@ -1,4 +1,4 @@
-import type { VellumDocument } from '@vellum/core';
+import type { VellumDocument } from '@vellum-ui/core';
 
 export type UiDefinitionsRegistry = Readonly<Record<string, string>>;
 

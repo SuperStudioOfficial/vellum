@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compileVlmToAst } from '@vellum/core';
+import { compileVlmToAst } from '@vellum-ui/core';
 import { compileToBedrock } from '../src/index';
 import type { JsonUiControl, JsonUiControlEntry, JsonUiDocument } from '../src/index';
 

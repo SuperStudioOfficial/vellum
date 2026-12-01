@@ -1,4 +1,4 @@
-# Release Notes — Vellum v0.1.0
+# Release Notes — Vellum v0.1.1
 
 **Release Date:** December 1, 2026  
 **License:** MIT  
@@ -12,7 +12,7 @@ Vellum **v0.1.0** marks the inaugural public release of our cross-platform decla
 
 ## Added
 
-### Core Language & Compiler (`@vellum/core` `0.1.0`)
+### Core Language & Compiler (`@vellum-ui/core` `0.1.1`)
 - **Lexer, Parser & Typed AST:** Implemented a strict TypeScript lexer, recursive-descent parser, and AST builder (`compileVlmToAst`) with deterministic node ID generation.
 - **Declarative `.vlm` Syntax:**
   - `style` declarations and `use` composition with ordered merging and per-node property overrides.
@@ -23,12 +23,12 @@ Vellum **v0.1.0** marks the inaugural public release of our cross-platform decla
 - **Conditionals & Flattening:** Added `if`, `else if`, and `else` control-flow blocks with `resolveConditionalHierarchy` flattening into `VariantSet` targets for both backends.
 - **Compile-Time Diagnostics:** Added source-positioned error reporting for `UnexpectedCharacter`, `UnknownStyle`, `UnknownProperty`, `InvalidValue`, `ExpectedToken`, `UnexpectedToken`, and `InvalidDocument`.
 
-### Bedrock Edition Transpiler (`@vellum/compiler-bedrock` `0.1.0`)
+### Bedrock Edition Transpiler (`@vellum-ui/compiler-bedrock` `0.1.1`)
 - **JSON UI Generation:** Added `JsonUiGenerator` and `serializeJsonUi` to emit vanilla-compatible Resource Pack JSON UI control maps (`panel`, `stack_panel`, `label`, `image`, and `button`) with anchor, offset, text, texture, and visibility bindings.
 - **Screen Registry:** Added `createUiDefinitionsRegistry` to generate and merge `_ui_defs.json` across all discovered `.vlm` sources.
 - **Script Bridge Generation:** Added `ScriptBridgeGenerator` to emit typed Behavior Pack TypeScript bridges (`.bridge.ts`) integrating with `@minecraft/server` and `@minecraft/server-ui`, exposing `vellumTitle`, `vellumBindings`, `evaluateBinding`, `resolveBindingValues`, `vellumClickTargets`, `vellumClickHandlers`, `registerVellumClickHandlers`, and `showVellumScreen`.
 
-### CLI Toolchain (`@vellum/cli` `0.1.0`)
+### CLI Toolchain (`@vellum-ui/cli` `0.1.1`)
 - **Project Commands:** Added the `vellum` binary supporting `vellum init`, `vellum build`, and debounced `vellum watch` workflows.
 - **Configuration & Discovery:** Added `vellum.config.json` resolution with recursive `.vlm` discovery under `inputDir` and configurable output directories for `bedrock` and `ir` targets.
 - **Universal IR Emission:** Added `UniversalIrDocument` (`format: "vellum.ir"`, `version: 1`) serialization to `.vlm.ir.json`.

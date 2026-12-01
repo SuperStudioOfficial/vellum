@@ -1,4 +1,4 @@
-import { resolveConditionalHierarchy, type ResolvedLayoutNode, type VellumDocument } from '@vellum/core';
+import { resolveConditionalHierarchy, type ResolvedLayoutNode, type VellumDocument } from '@vellum-ui/core';
 import {
   createDefaultAlignment,
   createDefaultAnchor,

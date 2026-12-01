@@ -1,4 +1,4 @@
-import type { VellumDocument } from '@vellum/core';
+import type { VellumDocument } from '@vellum-ui/core';
 import type { BedrockBuildOutput, GeneratedFile } from './build-output.js';
 import { JsonUiGenerator, serializeJsonUi } from './json-ui/index.js';
 import { createUiDefinitionsRegistry, serializeUiDefinitionsRegistry } from './registry/index.js';

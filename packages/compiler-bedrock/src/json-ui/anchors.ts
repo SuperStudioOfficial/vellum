@@ -1,4 +1,4 @@
-import type { NormalizedAnchor } from '@vellum/core';
+import type { NormalizedAnchor } from '@vellum-ui/core';
 import type { JsonUiAnchor } from './types.js';
 
 const ANCHOR_TABLE: Readonly<Record<string, JsonUiAnchor>> = {

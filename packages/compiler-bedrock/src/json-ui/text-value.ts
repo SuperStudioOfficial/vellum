@@ -1,4 +1,4 @@
-import type { BindingTextSegment, LiteralTextSegment, TextSegment } from '@vellum/core';
+import type { BindingTextSegment, LiteralTextSegment, TextSegment } from '@vellum-ui/core';
 import { createBindingName, createBindingReference } from './binding-name.js';
 import type { JsonUiBinding } from './types.js';
 

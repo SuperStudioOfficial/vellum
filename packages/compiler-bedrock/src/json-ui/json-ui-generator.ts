@@ -1,4 +1,4 @@
-import { resolveConditionalHierarchy, type ResolvedLayoutNode, type VellumDocument } from '@vellum/core';
+import { resolveConditionalHierarchy, type ResolvedLayoutNode, type VellumDocument } from '@vellum-ui/core';
 import { toBedrockAnchor } from './anchors.js';
 import { createBindingName, createBindingReference, sanitizeName } from './binding-name.js';
 import { mapTextSegments } from './text-value.js';

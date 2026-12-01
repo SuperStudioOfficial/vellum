@@ -1,4 +1,4 @@
-import type { DetectedStateBinding, DocumentMetadata, StyleDeclaration } from '@vellum/core';
+import type { DetectedStateBinding, DocumentMetadata, StyleDeclaration } from '@vellum-ui/core';
 
 export interface UniversalIrAnchor {
   readonly x: number;

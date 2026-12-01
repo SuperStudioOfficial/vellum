@@ -21,7 +21,7 @@ The author defines structure, styles, bindings, and events once. Each platform k
 - Bedrock transpiler producing JSON UI controls, a screen registry, and a script bridge.
 - Java 21 Fabric runtime with a resource-loader-backed IR loader and immediate-mode renderer.
 - Shared state expressions and click events mapped to `VellumContext` on Java and generated handlers on Bedrock.
-- Modular workspaces: `@vellum/core`, `@vellum/compiler-bedrock`, `@vellum/cli`, and `packages/runtime-java`.
+- Modular workspaces: `@vellum-ui/core`, `@vellum-ui/compiler-bedrock`, `@vellum-ui/cli`, and `packages/runtime-java`.
 
 ## Before and After
 
