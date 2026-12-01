@@ -1,0 +1,11 @@
+export { initCommand } from './init.js';
+export type { InitOptions } from './init.js';
+export { buildCommand } from './build.js';
+export type { BuildOptions } from './build.js';
+export { watchCommand } from './watch.js';
+export type { WatchHandle, WatchOptions } from './watch.js';
+export { discoverVlmFiles } from './discover.js';
+export { resolveFromProject } from './paths.js';
+export { MAIN_HUD_TEMPLATE } from './templates/main-hud.js';
+export type { BuildResult } from './build-result.js';
+export type { CommandResult } from './types.js';

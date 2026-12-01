@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "vellum",
+  "version": "${version}",
+  "name": "Vellum Runtime",
+  "description": "Runtime library for Vellum UI documents on Minecraft Fabric",
+  "authors": [
+    "vellum"
+  ],
+  "contact": {},
+  "environment": "client",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
