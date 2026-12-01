@@ -82,6 +82,8 @@ Panel(anchor: TopLeft, margin: [2, 4], padding: 8, visible: true, gap: 4) {
 
 Alignment normalizes to `{ offset, stretch }`: `Start` → `0`, `Center` → `0.5`, `End` → `1`, and `Stretch` → `0` with `stretch: true`.
 
+`Panel` and `Column` arrange children vertically; `Row` arranges them horizontally. The Java runtime leaves panel backgrounds transparent unless `backgroundColor` is set explicitly.
+
 ### Leaf Properties
 
 | Property | Component | Accepted Value | Default |

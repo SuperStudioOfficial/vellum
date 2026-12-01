@@ -3,12 +3,12 @@ package dev.vellum.runtime.render;
 import com.google.gson.JsonElement;
 
 public final class Colors {
-    public static final int PANEL = 0xE6101010;
+    public static final int TRANSPARENT = 0x00000000;
+    public static final int PANEL = TRANSPARENT;
     public static final int BORDER = 0xFF555555;
     public static final int BUTTON = 0xFF303030;
     public static final int BUTTON_HOVER = 0xFF505050;
     public static final int TEXT = 0xFFFFFFFF;
-    public static final int TRANSPARENT = 0x00000000;
 
     private Colors() {
     }

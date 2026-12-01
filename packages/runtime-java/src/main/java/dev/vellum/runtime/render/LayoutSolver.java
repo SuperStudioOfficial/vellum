@@ -46,7 +46,7 @@ public final class LayoutSolver {
     private List<ChildLayout> layoutChildren(VellumNode node, Rect inner) {
         return switch (node.kind()) {
             case "Row" -> layoutLinear(node, inner, true);
-            case "Column" -> layoutLinear(node, inner, false);
+            case "Panel", "Column" -> layoutLinear(node, inner, false);
             case "VariantSet" -> layoutVariant(node, inner);
             default -> layoutStack(node, inner);
         };
