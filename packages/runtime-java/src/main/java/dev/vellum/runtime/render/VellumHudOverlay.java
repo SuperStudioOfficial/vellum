@@ -1,20 +1,36 @@
 package dev.vellum.runtime.render;
 
 import com.mojang.blaze3d.platform.Window;
+import dev.vellum.runtime.ir.IrLoader;
 import dev.vellum.runtime.ir.VellumDocument;
 import dev.vellum.runtime.state.VellumContext;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 
+import java.util.Objects;
+import java.util.function.Supplier;
+
 public final class VellumHudOverlay implements HudRenderCallback {
-    private final VellumRenderer renderer;
+    private final Supplier<VellumDocument> document;
+    private final VellumContext context;
+    private VellumRenderer renderer;
     private boolean previousPress;
 
     public VellumHudOverlay(VellumDocument document, VellumContext context) {
-        this.renderer = new VellumRenderer(document, context);
+        this(() -> Objects.requireNonNull(document, "document"), context);
+    }
+
+    public VellumHudOverlay(ResourceLocation id, VellumContext context) {
+        this(() -> IrLoader.load(Objects.requireNonNull(id, "id")), context);
+    }
+
+    private VellumHudOverlay(Supplier<VellumDocument> document, VellumContext context) {
+        this.document = document;
+        this.context = Objects.requireNonNull(context, "context");
     }
 
     @Override
@@ -28,11 +44,19 @@ public final class VellumHudOverlay implements HudRenderCallback {
 
         int mouseX = scaledMouseX(client, graphics.guiWidth());
         int mouseY = scaledMouseY(client, graphics.guiHeight());
-        renderer.render(graphics, graphics.guiWidth(), graphics.guiHeight(), mouseX, mouseY);
+        VellumRenderer activeRenderer = renderer();
+        activeRenderer.render(graphics, graphics.guiWidth(), graphics.guiHeight(), mouseX, mouseY);
         if (pressed && !previousPress) {
-            renderer.click(mouseX, mouseY);
+            activeRenderer.click(mouseX, mouseY);
         }
         previousPress = pressed;
+    }
+
+    private VellumRenderer renderer() {
+        if (renderer == null) {
+            renderer = new VellumRenderer(document.get(), context);
+        }
+        return renderer;
     }
 
     private static int scaledMouseX(Minecraft client, int guiWidth) {

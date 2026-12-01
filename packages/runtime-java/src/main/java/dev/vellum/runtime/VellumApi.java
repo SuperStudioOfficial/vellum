@@ -36,7 +36,7 @@ public final class VellumApi {
         if (HUD_DOCUMENTS.contains(id)) {
             return;
         }
-        HudRenderCallback.EVENT.register(new VellumHudOverlay(load(id), context));
+        HudRenderCallback.EVENT.register(new VellumHudOverlay(id, context));
         HUD_DOCUMENTS.add(id);
     }
 }

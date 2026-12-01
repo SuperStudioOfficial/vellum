@@ -177,7 +177,7 @@ Control mapping is defined in `JsonUiGenerator`: `Panel` → `panel`, `Row` → 
 
 `LayoutSolver` converts IR anchors, spacing, alignment, and container direction into pixel rectangles. `StyleResolver` merges style properties from the IR `styles` array. `ExpressionResolver` evaluates bindings and conditions against a `VellumContext`.
 
-`VellumRenderer` draws panels, text, images, and buttons with `GuiGraphics`. Button clicks call `VellumContext.emit`, which triggers the listener registered for the action name. `VellumScreen` and `VellumHudOverlay` are the two entry points that feed mouse position and render dimensions into the renderer.
+`VellumRenderer` draws panels, text, images, and buttons with `GuiGraphics`. Button clicks call `VellumContext.emit`, which triggers the listener registered for the action name. `VellumScreen` and `VellumHudOverlay` are the two entry points that feed mouse position and render dimensions into the renderer. `VellumHudOverlay` can load its IR from a `ResourceLocation` on first render, which keeps client initializer registration safe.
 
 A runnable client mod lives in [`examples/fabric-demo`](../examples/fabric-demo/README.md). It loads `assets/vellum/ui/main_hud.vlm.ir.json`, registers the HUD with `VellumApi.registerHud`, and opens the same document with `VellumApi.openScreen` from a keybinding.
 

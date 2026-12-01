@@ -172,14 +172,17 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 public final class DirectVellumSetup {
+    private static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("vellum", "main_hud");
+
     private DirectVellumSetup() {
     }
 
     public static void register(VellumContext context) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("vellum", "main_hud");
-        VellumDocument document = VellumApi.load(id);
+        HudRenderCallback.EVENT.register(new VellumHudOverlay(ID, context));
+    }
 
-        HudRenderCallback.EVENT.register(new VellumHudOverlay(document, context));
+    public static void open(VellumContext context) {
+        VellumDocument document = VellumApi.load(ID);
         Minecraft.getInstance().setScreen(new VellumScreen(
                 Component.literal(document.metadata().name()),
                 document,
@@ -189,9 +192,9 @@ public final class DirectVellumSetup {
 }
 ```
 
-`VellumScreen` forwards left clicks to the renderer. `VellumHudOverlay` renders on the HUD layer, skips rendering while another screen is open, and maps GLFW mouse coordinates to GUI scale before handling clicks.
+`VellumScreen` forwards left clicks to the renderer. `VellumHudOverlay` renders on the HUD layer, skips rendering while another screen is open, and maps GLFW mouse coordinates to GUI scale before handling clicks. The `ResourceLocation` constructor loads the IR on the first render, so it is safe to register from a client initializer.
 
-`VellumApi.registerHud` is usually preferable: it de-duplicates registrations by `ResourceLocation` and constructs `VellumHudOverlay` for you.
+`VellumApi.registerHud` is usually preferable: it de-duplicates registrations by `ResourceLocation` and constructs the lazy `VellumHudOverlay` for you.
 
 Continue with [05 — Architecture and IR](./05-architecture-and-ir.md) for the internal pipeline.
 
