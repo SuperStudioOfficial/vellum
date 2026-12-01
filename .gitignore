@@ -4,7 +4,11 @@ build/
 out/
 coverage/
 .vitest/
+.vite/
 *.tsbuildinfo
+
+websites/
+_dev/
 
 .gradle/
 *.class
