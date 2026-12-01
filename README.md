@@ -7,10 +7,6 @@
 
 > **Write once, render anywhere.** A declarative UI framework for Minecraft Java Edition and Bedrock Edition.
 
-`╔══════════════════════════════════════════════════════════╗`
-`║  VELLUM // NEON UI PIPELINE FOR TWO MINECRAFT WORLDS      ║`
-`╚══════════════════════════════════════════════════════════╝`
-
 ## Vision
 
 Minecraft UI work is usually duplicated: JSON UI for Bedrock, Java screen code for Fabric, and separate state plumbing for each. Vellum replaces that split with one typed `.vlm` document. The compiler turns the document into a shared Universal IR and a Bedrock output set; the Java runtime consumes the same IR directly.
