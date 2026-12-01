@@ -161,13 +161,13 @@ Each IR node carries normalized layout data plus kind-specific `props`. `createI
 
 `compileToBedrock` produces three artifacts:
 
-- `ui/<namespace>_ui.json` through `JsonUiGenerator`.
+- `ui/<namespace>_ui.json` as a top-level vanilla-style control map through `JsonUiGenerator`.
 - `ui/_ui_defs.json` through `createUiDefinitionsRegistry`.
 - `scripts/<namespace>/bridge.ts` through `ScriptBridgeGenerator`.
 
 The CLI renames the UI file to `<source base name>_ui.json`, writes `<source base name>.bridge.ts`, and replaces the single-file registry with a merged `_ui_defs.json` across all discovered sources.
 
-Control mapping is defined in `JsonUiGenerator`: `Panel` → `panel`, `Row` → horizontal `stack_panel`, `Column` → vertical `stack_panel`, `Text` → `label`, `Image` → `image`, and `Button` → `button` with a nested label and state fields.
+Control mapping is defined in `JsonUiGenerator`: `Panel` → `panel`, `Row` → horizontal `stack_panel`, `Column` → vertical `stack_panel`, `Text` → `label`, `Image` → `image`, and `Button` → `button` with a nested label and state fields. `JsonUiDocument` is a named control map; `serializeJsonUi` keeps nested children in named `controls` arrays.
 
 `ScriptBridgeGenerator` builds a `BridgeModel` from document metadata, state bindings, and button nodes. `bridge-emitter.ts` renders typed constants and helpers from that model.
 
@@ -178,6 +178,8 @@ Control mapping is defined in `JsonUiGenerator`: `Panel` → `panel`, `Row` → 
 `LayoutSolver` converts IR anchors, spacing, alignment, and container direction into pixel rectangles. `StyleResolver` merges style properties from the IR `styles` array. `ExpressionResolver` evaluates bindings and conditions against a `VellumContext`.
 
 `VellumRenderer` draws panels, text, images, and buttons with `GuiGraphics`. Button clicks call `VellumContext.emit`, which triggers the listener registered for the action name. `VellumScreen` and `VellumHudOverlay` are the two entry points that feed mouse position and render dimensions into the renderer.
+
+A runnable client mod lives in [`examples/fabric-demo`](../examples/fabric-demo/README.md). It loads `assets/vellum/ui/main_hud.vlm.ir.json`, registers the HUD with `VellumApi.registerHud`, and opens the same document with `VellumApi.openScreen` from a keybinding.
 
 ## Build and Test
 

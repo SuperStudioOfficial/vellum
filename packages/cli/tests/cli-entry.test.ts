@@ -40,7 +40,7 @@ describe('vellum CLI entry point', () => {
     );
 
     expect(config.namespace).toBe('vellum');
-    expect(JSON.parse(ui)).toHaveProperty('controls');
+    expect(JSON.parse(ui)).toHaveProperty('vellum_root');
     expect(bridge).toContain('@minecraft/server-ui');
     expect(JSON.parse(ir)).toHaveProperty('format', 'vellum.ir');
     expect(console.log).toHaveBeenCalledWith(expect.stringContaining('Built 1 screen(s)'));

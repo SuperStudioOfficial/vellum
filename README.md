@@ -102,7 +102,7 @@ npx vellum build --dir my-ui
 
 `--dir` is optional when the command is run inside the project root. `vellum watch` rebuilds on `.vlm` changes.
 
-For Bedrock, copy the generated resource pack and behavior pack output into a pack directory under `com.mojang` that already has a valid `manifest.json`. For Java, copy the IR file into `src/main/resources/assets/<namespace>/ui/` and load it with `VellumApi`.
+For Bedrock, copy the generated resource pack and behavior pack output into a pack directory under `com.mojang` that already has a valid `manifest.json`. For Java, copy the IR file into `src/main/resources/assets/<namespace>/ui/` and load it with `VellumApi`. A runnable Fabric example is available in [`examples/fabric-demo`](./examples/fabric-demo/README.md).
 
 ## Documentation
 
@@ -114,6 +114,7 @@ For Bedrock, copy the generated resource pack and behavior pack output into a pa
 | [04 — Java Fabric Integration](./docs/04-java-fabric-integration.md) | Runtime dependency, IR resources, and the Java public API. |
 | [05 — Architecture and IR](./docs/05-architecture-and-ir.md) | Internal pipeline, AST contracts, IR schema, and transpiler model. |
 | [06 — FAQ](./docs/06-faq.md) | Design answers and troubleshooting for build and runtime issues. |
+| [Fabric demo](./examples/fabric-demo/README.md) | Minimal client mod that loads and renders a compiled IR document. |
 
 Contributor workflow and code standards are in [CONTRIBUTING.md](./CONTRIBUTING.md). Credits are in [AUTHORS.md](./AUTHORS.md).
 

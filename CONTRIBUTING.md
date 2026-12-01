@@ -29,6 +29,13 @@ gradle test --rerun-tasks --no-daemon
 gradle build --no-daemon
 ```
 
+The runnable Fabric example lives in `examples/fabric-demo` and uses the same system Gradle setup:
+
+```bash
+cd examples/fabric-demo
+gradle build --no-daemon
+```
+
 ## TypeScript Standards
 
 - Strict TypeScript with project references and ESM output.

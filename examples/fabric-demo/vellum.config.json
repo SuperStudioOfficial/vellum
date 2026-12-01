@@ -1,0 +1,10 @@
+{
+  "namespace": "vellum",
+  "inputDir": "ui",
+  "targets": [
+    "ir"
+  ],
+  "bedrockResourcePackDir": "build/resource_pack/ui",
+  "bedrockBehaviorPackDir": "build/behavior_pack/scripts/vellum",
+  "javaAssetsDir": "src/main/resources/assets/vellum/ui"
+}

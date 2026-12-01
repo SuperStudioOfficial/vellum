@@ -6,7 +6,7 @@ The Bedrock target produces resource pack UI JSON, a screen registry, and a Type
 
 With the default configuration, `vellum build` writes:
 
-- `build/resource_pack/ui/<name>_ui.json` — generated control document.
+- `build/resource_pack/ui/<name>_ui.json` — generated vanilla-style JSON UI control map.
 - `build/resource_pack/ui/_ui_defs.json` — screen registry merged across all sources.
 - `build/behavior_pack/scripts/vellum/<name>.bridge.ts` — generated script bridge.
 
@@ -52,11 +52,31 @@ The bridge itself is TypeScript. It is not loaded directly by Minecraft.
 
 Anchors are mapped to Bedrock anchors such as `top_left`, `top_middle`, and `bottom_right`. Margin becomes `offset`; padding is emitted as four values. Conditionals become visibility bindings on their emitted variants.
 
+The UI JSON is a top-level control map instead of an internal envelope. Root variants are named `<namespace>_root`, `<namespace>_root_2`, and so on. Nested children remain in named `controls` arrays so the file matches vanilla JSON UI structure:
+
+```json
+{
+  "vellum_root": {
+    "type": "panel",
+    "controls": [
+      {
+        "vellum_text_1": {
+          "type": "label",
+          "text": "#vellum_text_1_text"
+        }
+      }
+    ]
+  }
+}
+```
+
+The `_ui_defs.json` registry continues to map a screen ID such as `vellum_main_hud` to `vellum/main_hud_ui`.
+
 ## HUD Versus Custom Screen
 
 ### HUD
 
-Use the resource pack output for HUD-style layouts. The generated control document supplies structure, anchors, padding, text bindings, and visibility bindings. Your behavior pack script supplies the state those bindings read.
+Use the resource pack output for HUD-style layouts. The generated control map supplies structure, anchors, padding, text bindings, and visibility bindings. Your behavior pack script supplies the state those bindings read.
 
 Vellum does not install a Bedrock HUD controller. Register and update the generated binding names in your own script layer. The generated bridge exports `vellumBindings`, `evaluateBinding`, and `resolveBindingValues` as helpers for that work.
 

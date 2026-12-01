@@ -13,10 +13,14 @@ export class JsonUiGenerator {
 
   generate(document: VellumDocument): JsonUiDocument {
     const rootName = `${this.namespace}_root`;
-    const controls = resolveConditionalHierarchy(document.root).map((variant, index) =>
+    const entries = resolveConditionalHierarchy(document.root).map((variant, index) =>
       this.createControlEntry(variant, rootName, index),
     );
-    return { namespace: this.namespace, controls };
+    const controls: Record<string, JsonUiControl> = {};
+    for (const entry of entries) {
+      controls[entry.name] = entry.control;
+    }
+    return controls;
   }
 
   private createControlEntry(

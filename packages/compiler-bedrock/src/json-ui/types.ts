@@ -41,7 +41,4 @@ export interface JsonUiControlEntry {
   readonly control: JsonUiControl;
 }
 
-export interface JsonUiDocument {
-  readonly namespace: string;
-  readonly controls: readonly JsonUiControlEntry[];
-}
+export type JsonUiDocument = Readonly<Record<string, JsonUiControl>>;

@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { compileVlmToAst } from '@vellum/core';
 import { compileToBedrock } from '../src/index';
-import type { JsonUiControl, JsonUiControlEntry } from '../src/index';
+import type { JsonUiControl, JsonUiControlEntry, JsonUiDocument } from '../src/index';
 
 function compile(source: string) {
   return compileToBedrock(compileVlmToAst(source), 'vellum');
+}
+
+function entriesOf(document: JsonUiDocument): readonly JsonUiControlEntry[] {
+  return Object.entries(document).map(([name, control]) => ({ name, control }));
 }
 
 function findControl(entries: readonly JsonUiControlEntry[], type: string): JsonUiControl {
@@ -46,9 +50,8 @@ describe('JsonUiGenerator', () => {
       }
     `);
 
-    expect(output.ui.namespace).toBe('vellum');
-    expect(output.ui.controls[0]?.name).toBe('vellum_root');
-    const root = output.ui.controls[0]?.control;
+    expect(Object.keys(output.ui)).toEqual(['vellum_root']);
+    const root = output.ui['vellum_root'];
     expect(root?.type).toBe('panel');
     expect(root?.anchor_from).toBe('top_left');
     expect(root?.anchor_to).toBe('top_left');
@@ -65,7 +68,7 @@ describe('JsonUiGenerator', () => {
       }
     `);
 
-    const column = findControl(output.ui.controls, 'stack_panel');
+    const column = findControl(entriesOf(output.ui), 'stack_panel');
     expect(column.orientation).toBe('vertical');
 
     const row = findControl(column.controls ?? [], 'stack_panel');
@@ -74,7 +77,7 @@ describe('JsonUiGenerator', () => {
 
   it('maps Text to a label with a dynamic binding', () => {
     const output = compile('Text("HP: ${player.hp}", color: "#FF5555")');
-    const label = findControl(output.ui.controls, 'label');
+    const label = findControl(entriesOf(output.ui), 'label');
 
     expect(label.text).toMatch(/^#vellum_/);
     expect(label.bindings).toEqual([{ binding_name: label.text }]);
@@ -82,7 +85,7 @@ describe('JsonUiGenerator', () => {
 
   it('maps plain Text to a static label without bindings', () => {
     const output = compile('Text("Statik")');
-    const label = findControl(output.ui.controls, 'label');
+    const label = findControl(entriesOf(output.ui), 'label');
 
     expect(label.text).toBe('Statik');
     expect(label.bindings).toBeUndefined();
@@ -90,14 +93,14 @@ describe('JsonUiGenerator', () => {
 
   it('maps Image to an image control', () => {
     const output = compile('Image("textures/icon")');
-    const image = findControl(output.ui.controls, 'image');
+    const image = findControl(entriesOf(output.ui), 'image');
 
     expect(image.texture).toBe('textures/icon');
   });
 
   it('maps Button to an interactive control with default, hover and pressed states', () => {
     const output = compile('Button("Buy", onClick: buyItem)');
-    const button = findControl(output.ui.controls, 'button');
+    const button = findControl(entriesOf(output.ui), 'button');
 
     expect(button.default).toEqual({ state: 'default' });
     expect(button.hover).toEqual({ state: 'hover' });
@@ -115,16 +118,24 @@ describe('JsonUiGenerator', () => {
       }
     `);
 
-    expect(output.ui.controls).toHaveLength(2);
-    expect(output.ui.controls[0]?.control.visible).toMatch(/^#vellum_root_visible$/);
-    expect(output.ui.controls[1]?.control.visible).toMatch(/^#vellum_root_2_visible$/);
+    expect(Object.keys(output.ui)).toEqual(['vellum_root', 'vellum_root_2']);
+    expect(output.ui['vellum_root']?.visible).toMatch(/^#vellum_root_visible$/);
+    expect(output.ui['vellum_root_2']?.visible).toMatch(/^#vellum_root_2_visible$/);
   });
 
-  it('serializes controls as valid JSON UI objects', () => {
+  it('serializes a vanilla top-level control map with named nested controls', () => {
     const output = compile('Panel { Text("x") }');
-    const parsed = JSON.parse(output.uiJson) as { namespace: string; controls: object[] };
+    const parsed = JSON.parse(output.uiJson) as Record<
+      string,
+      {
+        type?: string;
+        controls?: readonly Record<string, { type?: string }>[];
+      }
+    >;
 
-    expect(parsed.namespace).toBe('vellum');
-    expect(parsed.controls[0]).toHaveProperty('vellum_root');
+    expect(Object.prototype.hasOwnProperty.call(parsed, 'namespace')).toBe(false);
+    expect(parsed['vellum_root']?.type).toBe('panel');
+    expect(parsed['vellum_root']?.controls?.[0]).toHaveProperty('vellum_text_1');
+    expect(Object.values(parsed['vellum_root']?.controls?.[0] ?? {})[0]?.type).toBe('label');
   });
 });

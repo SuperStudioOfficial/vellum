@@ -43,9 +43,8 @@ describe('vellum CLI integration', () => {
       path.join(projectDir, config.bedrockResourcePackDir, 'main_hud_ui.json'),
       'utf8',
     );
-    const ui = JSON.parse(uiJson) as { namespace: string; controls: object[] };
-    expect(ui.namespace).toBe('vellum');
-    expect(ui.controls).toHaveLength(1);
+    const ui = JSON.parse(uiJson) as Record<string, unknown>;
+    expect(Object.keys(ui)).toEqual(['vellum_root']);
 
     const definitionsJson = await readFile(
       path.join(projectDir, config.bedrockResourcePackDir, '_ui_defs.json'),

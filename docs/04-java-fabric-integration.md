@@ -24,6 +24,20 @@ gradle build --no-daemon
 
 The local artifact is written to `packages/runtime-java/build/libs/`. The current version produces `vellum-1.0.0.jar` and `vellum-1.0.0-sources.jar`.
 
+## Run the Fabric Demo
+
+The [Fabric demo](../examples/fabric-demo/README.md) is a minimal client mod that uses the runtime jar and a compiled IR document. Build it from the repository root after building the runtime:
+
+```bash
+node packages/cli/dist/index.js build --dir examples/fabric-demo
+cd examples/fabric-demo
+gradle build --no-daemon
+```
+
+The CLI step writes `examples/fabric-demo/src/main/resources/assets/vellum/ui/main_hud.vlm.ir.json`. The Gradle step writes `examples/fabric-demo/build/libs/vellum-demo-1.0.0.jar`.
+
+Copy the demo jar, `packages/runtime-java/build/libs/vellum-1.0.0.jar`, and Fabric API into a Fabric 1.21.1 client `mods` folder. The HUD renders at the top-left. Press `V` to open the same document as a screen. `Buy` and `Sell` update the HP value through `VellumContext` listeners.
+
 ## Add the Dependency
 
 For local development, depend on the built runtime jar:
@@ -116,7 +130,7 @@ public final class ExampleClient implements ClientModInitializer {
     private static void notify(String message) {
         var player = Minecraft.getInstance().player;
         if (player != null) {
-            player.sendMessage(Component.literal(message));
+            player.sendSystemMessage(Component.literal(message));
         }
     }
 }

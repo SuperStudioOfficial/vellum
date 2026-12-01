@@ -23,7 +23,9 @@ describe('Bedrock build output', () => {
   });
 
   it('keeps the JSON UI definition parseable', () => {
-    expect(() => JSON.parse(output.uiJson)).not.toThrow();
+    const parsed = JSON.parse(output.uiJson) as Record<string, unknown>;
+
+    expect(Object.keys(parsed)).toEqual(['vellum_root']);
     expect(output.namespace).toBe('vellum');
   });
 });

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "vellum-demo",
+  "version": "${version}",
+  "name": "Vellum Fabric Demo",
+  "description": "Runnable example that renders a compiled Vellum IR document on Fabric",
+  "authors": [
+    "vellum"
+  ],
+  "contact": {},
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.vellum.demo.VellumDemoClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "vellum": ">=1.0.0"
+  }
+}
