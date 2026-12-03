@@ -1,8 +1,38 @@
 {
-  "name": "@superstudio/vellum-compiler-bedrock",
-  "version": "0.1.0",
+  "name": "@vellum-ui/compiler-bedrock",
+  "version": "0.1.1",
   "license": "MIT",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./build-output": "./src/build-output.ts",
+    "./compiler": "./src/compiler.ts",
+    "./json-ui": "./src/json-ui/index.ts",
+    "./json-ui/anchors": "./src/json-ui/anchors.ts",
+    "./json-ui/binding-name": "./src/json-ui/binding-name.ts",
+    "./json-ui/json-ui-generator": "./src/json-ui/json-ui-generator.ts",
+    "./json-ui/serialize": "./src/json-ui/serialize.ts",
+    "./json-ui/text-value": "./src/json-ui/text-value.ts",
+    "./json-ui/types": "./src/json-ui/types.ts",
+    "./registry": "./src/registry/index.ts",
+    "./registry/ui-defs-generator": "./src/registry/ui-defs-generator.ts",
+    "./script": "./src/script/index.ts",
+    "./script/bridge-emitter": "./src/script/bridge-emitter.ts",
+    "./script/bridge-model": "./src/script/bridge-model.ts",
+    "./script/script-bridge-generator": "./src/script/script-bridge-generator.ts"
+  },
+  "publish": {
+    "include": [
+      "jsr.json",
+      "package.json",
+      "src/**/*.ts"
+    ],
+    "exclude": [
+      "tests/**",
+      "tsconfig.json",
+      "dist/**",
+      "build/**",
+      "out/**",
+      "coverage/**"
+    ]
   }
 }

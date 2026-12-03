@@ -1,8 +1,43 @@
 {
-  "name": "@superstudio/vellum-cli",
-  "version": "0.1.0",
+  "name": "@vellum-ui/cli",
+  "version": "0.1.1",
   "license": "MIT",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./commands": "./src/commands/index.ts",
+    "./commands/build": "./src/commands/build.ts",
+    "./commands/build-result": "./src/commands/build-result.ts",
+    "./commands/discover": "./src/commands/discover.ts",
+    "./commands/init": "./src/commands/init.ts",
+    "./commands/paths": "./src/commands/paths.ts",
+    "./commands/templates/main-hud": "./src/commands/templates/main-hud.ts",
+    "./commands/types": "./src/commands/types.ts",
+    "./commands/watch": "./src/commands/watch.ts",
+    "./config": "./src/config/index.ts",
+    "./config/config-error": "./src/config/config-error.ts",
+    "./config/defaults": "./src/config/defaults.ts",
+    "./config/reader": "./src/config/reader.ts",
+    "./config/types": "./src/config/types.ts",
+    "./config/writer": "./src/config/writer.ts",
+    "./ir": "./src/ir/index.ts",
+    "./ir/document-builder": "./src/ir/document-builder.ts",
+    "./ir/node-builder": "./src/ir/node-builder.ts",
+    "./ir/serialize": "./src/ir/serialize.ts",
+    "./ir/types": "./src/ir/types.ts"
+  },
+  "publish": {
+    "include": [
+      "jsr.json",
+      "package.json",
+      "src/**/*.ts"
+    ],
+    "exclude": [
+      "tests/**",
+      "tsconfig.json",
+      "dist/**",
+      "build/**",
+      "out/**",
+      "coverage/**"
+    ]
   }
 }

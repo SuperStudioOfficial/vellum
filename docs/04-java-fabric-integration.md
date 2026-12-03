@@ -29,8 +29,8 @@ The local artifact is written to `packages/runtime-java/build/libs/`. The curren
 The [Fabric demo](../examples/fabric-demo/README.md) is a minimal client mod that uses the runtime jar and a compiled IR document. Build it from the repository root after building the runtime:
 
 ```bash
-npx jsr add @superstudio/vellum-cli
-npx vellum build --dir examples/fabric-demo
+npm install -g @vellum-ui/cli
+vellum build --dir examples/fabric-demo
 cd examples/fabric-demo
 gradle build --no-daemon
 ```

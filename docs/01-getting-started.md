@@ -16,30 +16,48 @@ Only Node.js is required for `.vlm` compilation. JDK 21 and Gradle are needed wh
 
 ## Install the CLI
 
-Install the CLI from JSR:
+The CLI is published on JSR as `@vellum-ui/cli` and on npm as `@vellum-ui/cli`.
+
+### Option 1 — Global command (recommended)
+
+Install the npm package globally to get the `vellum` executable on your `PATH`:
 
 ```bash
-npx jsr add @superstudio/vellum-cli
+npm install -g @vellum-ui/cli
+vellum help
 ```
 
-Then run:
+JSR's npm compatibility package exposes the module API but does not create the global `vellum` binary. Use the global npm install for command-line work.
+
+### Option 2 — JSR project dependencies
+
+Install the JSR CLI once with `npm install -g jsr`, then add the compiler packages to a Node project:
 
 ```bash
-npx vellum help
+jsr add @vellum-ui/core @vellum-ui/compiler-bedrock @vellum-ui/cli
 ```
 
-If you are working directly from a repository checkout, build the workspace first:
+Each module is available through its own subpath, for example:
+
+```typescript
+import { compileVlmToAst } from '@vellum-ui/core/parser';
+import { compileToBedrock } from '@vellum-ui/compiler-bedrock';
+```
+
+### Option 3 — Repository checkout
+
+If you are working directly from the source repository, build the workspace first:
 
 ```bash
 npm install
 npm run build
-npx vellum help
+node packages/cli/dist/bin.js help
 ```
 
 ## Initialize a Project
 
 ```bash
-npx vellum init --dir my-ui
+vellum init --dir my-ui
 cd my-ui
 ```
 
@@ -114,7 +132,7 @@ Output file names use the source file base name, not the document metadata name.
 Run the build inside the project root, or pass the project root with `--dir`.
 
 ```bash
-npx vellum build
+vellum build
 ```
 
 For a project initialized with the default template and targets:
@@ -128,7 +146,7 @@ The build discovers `.vlm` files recursively in `inputDir`, sorts them by name, 
 Use `watch` during UI iteration. It performs an initial build and rebuilds after `.vlm` changes using an 80 ms debounce.
 
 ```bash
-npx vellum watch
+vellum watch
 ```
 
 Continue with [02 — VLM Syntax Reference](./02-vlm-syntax-reference.md) to learn the language.

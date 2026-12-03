@@ -1,4 +1,4 @@
-export const MAIN_HUD_TEMPLATE = `style Card {
+export const MAIN_HUD_TEMPLATE: string = `style Card {
   padding: [4, 8],
   anchor: TopLeft
 }

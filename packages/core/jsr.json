@@ -1,8 +1,64 @@
 {
-  "name": "@superstudio/vellum-core",
-  "version": "0.1.0",
+  "name": "@vellum-ui/core",
+  "version": "0.1.1",
   "license": "MIT",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./ast": "./src/ast/index.ts",
+    "./ast/base-node": "./src/ast/base-node.ts",
+    "./ast/conditional-node": "./src/ast/conditional-node.ts",
+    "./ast/container-node": "./src/ast/container-node.ts",
+    "./ast/leaf-node": "./src/ast/leaf-node.ts",
+    "./ast/style": "./src/ast/style.ts",
+    "./ast/text-segment": "./src/ast/text-segment.ts",
+    "./ast/value": "./src/ast/value.ts",
+    "./ast/vellum-document": "./src/ast/vellum-document.ts",
+    "./ast/vellum-node": "./src/ast/vellum-node.ts",
+    "./layout": "./src/layout/index.ts",
+    "./layout/alignment": "./src/layout/alignment.ts",
+    "./layout/anchor": "./src/layout/anchor.ts",
+    "./layout/conditional": "./src/layout/conditional.ts",
+    "./layout/layout-properties": "./src/layout/layout-properties.ts",
+    "./layout/spacing": "./src/layout/spacing.ts",
+    "./lexer": "./src/lexer/index.ts",
+    "./lexer/character": "./src/lexer/character.ts",
+    "./lexer/lexer": "./src/lexer/lexer.ts",
+    "./lexer/lexer-error": "./src/lexer/lexer-error.ts",
+    "./lexer/token": "./src/lexer/token.ts",
+    "./lexer/token-kind": "./src/lexer/token-kind.ts",
+    "./lexer/tokenize": "./src/lexer/tokenize.ts",
+    "./parser": "./src/parser/index.ts",
+    "./parser/ast-builder": "./src/parser/ast-builder.ts",
+    "./parser/binding-collector": "./src/parser/binding-collector.ts",
+    "./parser/binding-extractor": "./src/parser/binding-extractor.ts",
+    "./parser/compiler": "./src/parser/compiler.ts",
+    "./parser/descriptor": "./src/parser/descriptor.ts",
+    "./parser/id-generator": "./src/parser/id-generator.ts",
+    "./parser/parser": "./src/parser/parser.ts",
+    "./parser/parser-error": "./src/parser/parser-error.ts",
+    "./parser/string-value": "./src/parser/string-value.ts",
+    "./parser/style-resolver": "./src/parser/style-resolver.ts",
+    "./types": "./src/types/index.ts",
+    "./types/alignment": "./src/types/alignment.ts",
+    "./types/anchor": "./src/types/anchor.ts",
+    "./types/binding-expression": "./src/types/binding-expression.ts",
+    "./types/box-spacing": "./src/types/box-spacing.ts",
+    "./types/color-hex": "./src/types/color-hex.ts",
+    "./types/vector2": "./src/types/vector2.ts"
+  },
+  "publish": {
+    "include": [
+      "jsr.json",
+      "package.json",
+      "src/**/*.ts"
+    ],
+    "exclude": [
+      "tests/**",
+      "tsconfig.json",
+      "dist/**",
+      "build/**",
+      "out/**",
+      "coverage/**"
+    ]
   }
 }

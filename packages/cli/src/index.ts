@@ -1,7 +1,4 @@
-#!/usr/bin/env node
-import { realpathSync } from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { buildCommand, initCommand, watchCommand } from './commands/index.js';
 import { readConfig } from './config/index.js';
 
@@ -78,25 +75,4 @@ export async function runCli(argv: readonly string[]): Promise<void> {
       console.log(USAGE);
       process.exitCode = 1;
   }
-}
-
-function isEntryPoint(entryPoint: string | undefined): boolean {
-  if (entryPoint === undefined) {
-    return false;
-  }
-  const candidates = [entryPoint];
-  try {
-    candidates.push(realpathSync(entryPoint));
-  } catch {
-    return import.meta.url === pathToFileURL(entryPoint).href;
-  }
-  return candidates.some((candidate) => import.meta.url === pathToFileURL(candidate).href);
-}
-
-const entryPoint = process.argv[1];
-if (isEntryPoint(entryPoint)) {
-  runCli(process.argv.slice(2)).catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
-  });
 }
