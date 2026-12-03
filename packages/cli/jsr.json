@@ -4,6 +4,7 @@
   "license": "MIT",
   "exports": {
     ".": "./src/index.ts",
+    "./bin": "./src/bin.ts",
     "./commands": "./src/commands/index.ts",
     "./commands/build": "./src/commands/build.ts",
     "./commands/build-result": "./src/commands/build-result.ts",
